@@ -1,0 +1,34 @@
+# Puts docs/ and a build of the watch online as the project's web page.
+name: Web page
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.put.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build:watch
+      - run: mkdir site && cp -r docs/index.html docs/style.css docs/page.js docs/icon.svg docs/fonts docs/shots site/ && cp -r dist-watch site/watch
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: put
+        uses: actions/deploy-pages@v4

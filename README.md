@@ -11,13 +11,9 @@ not part of this repository: **[play it in the browser](https://claude.ai/artifa
 
 | | |
 | --- | --- |
-| ![The street at night, green northern lights above the houses](docs/shots/day-2300.webp) **The sky is worked out, not photographed.** Sun, clouds, stars, moon and northern lights light everything below them. | ![The same street in the evening, flakes in the light of the street lamps](docs/shots/day-2030.webp) **Every lamp is a real light.** It throws shadows, mirrors in ice and lights up the air. |
-| ![The street in golden morning mist](docs/shots/day-0840.webp) **Air you can see.** Mist, exhaust and snow dust are volumes with a sunny and a shaded side, not flat pictures. | ![The street on a clear morning, sharp shadows on the snow](docs/shots/day-1030.webp) **One street, any hour.** Nothing is swapped between these pictures except the time and the weather. |
-
-- **Snow gives way.** Ruts up to half a metre deep stay where you left them until falling snow fills them.
-- **Snow dust is moving air.** A block of up to a million cells of air goes along with the car. It rolls up, drifts and sinks.
-- **The driver's seat.** Live mirrors, swinging needles, wipers that sweep real snow.
-- **Sheet metal bends.** What the car hits leaves its shape in it. Lamps break, bumpers hang and fall off.
+| ![The car slides through a bend in a cloud of fine snow](docs/shots/slide.webp) **Snow dust is moving air.** A block of up to a million cells of air goes along with the car. It rolls up, drifts and sinks, and has a sunny and a shaded side. | ![The car drives off through deep snow and leaves two clean tracks behind it](docs/shots/ruts.webp) **Snow gives way.** Ruts up to half a metre deep stay where you left them until falling snow fills them. |
+| ![Northern lights over a frozen lake](docs/shots/aurora.webp) **The sky is worked out, not photographed.** Sun, clouds, stars, moon and northern lights light everything below them. | ![The car in the town at night, orange street light and white headlights](docs/shots/drift.webp) **Every lamp is a real light.** It throws shadows, mirrors in ice and lights up the air. |
+| ![From the driver's seat at dusk, lit dials and the town ahead](docs/shots/seat.webp) **The driver's seat.** Live mirrors, swinging needles, wipers that sweep real snow. | ![The crumpled front of the car after a crash](docs/shots/crash.webp) **Sheet metal bends.** What the car hits leaves its shape in it. Lamps break, bumpers hang and fall off. |
 
 The weather is eight numbers (hour, clouds, snow, wind, fog, northern lights, moon, street lamps), and light, haze, shadows and wind
 follow from them. The same page runs on phones: the engine times the device, picks one of four levels and trades sharpness for a
