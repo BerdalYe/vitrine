@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrine engine</title>
+<meta name="claude:search" content="Home page of Vitrine, a WebGPU engine for realistic web pages, shown with pictures from the winter driving game Cold start. Visitors drag the time of day over a snowy street, put one picture together layer by layer, and read how snow, light, weather, car and physics are made. Large photographs on a ground that takes the colour of the sky. Also: graphics engine, renderer, landing page, documentation.">
+<meta name="description" content="Vitrine is a WebGPU engine for web pages that need to look real. See how it draws snow, light, weather and metal in Cold start, a winter driving game that runs in a browser tab.">
+<meta property="og:title" content="Vitrine, a WebGPU engine for web pages that look real">
+<meta property="og:description" content="Snow, light, weather and metal, drawn live in a browser tab. Shown with Cold start, a winter driving game.">
+<meta property="og:image" content="https://berdalye.github.io/vitrine/shots/day-1645.webp">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+
+<header class="top">
+  <a class="name" href="#top">Vitrine</a>
+  <nav aria-label="On this page">
+    <a href="#picture">One picture</a>
+    <a href="#graphics">Graphics</a>
+    <a href="#driving">Driving</a>
+    <a href="#devices">Phones and PCs</a>
+    <a href="#use">Use it</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="words">
+    <h1>A WebGPU engine for web pages that look real</h1>
+    <p>Vitrine draws snow, light, weather and metal live on your graphics chip, inside an ordinary browser tab. The outdoor pictures on this page come straight out of Cold start, a winter driving game made with it.</p>
+    <p class="go"><a class="key" href="https://github.com/BerdalYe/vitrine">Get the engine</a> <a href="https://claude.ai/artifact/7YH3mwgfRq2HXYXNSaQD4Z">Play Cold start</a></p>
+  </div>
+  <form class="hour" id="hour">
+    <output id="clock" for="time">16:45</output>
+    <input id="time" type="range" min="0" max="8" step="1" value="5" aria-label="Time of day" aria-describedby="sky">
+    <p id="sky" aria-live="polite">The sun is down, the lamps come on</p>
+    <button type="button" id="pass">Let the day pass</button>
+  </form>
+  <div class="street" id="street" role="img" aria-label="A rally car covered in snow on a small town street, wooden houses on both sides, seen at the time of day you pick">
+    <img src="shots/day-1645.webp" width="1920" height="1080" alt="" fetchpriority="high" class="on">
+  </div>
+</section>
+
+<main id="main">
+<section class="lead">
+  <p>Drag the time. The street, the car and the camera stay where they are. Only the hour and the weather change, and the light on everything follows from that.</p>
+</section>
+
+<section class="layers" id="picture">
+  <div class="text">
+    <h2>One picture, built up in seven steps</h2>
+    <p>One moment in the town after sunset. Each step adds one part of the light. While you play, all seven happen for every frame.</p>
+  </div>
+  <div class="made">
+    <div class="stack" id="stack" role="img" aria-label="The car in front of a wooden house under a street lamp, built up from sky light alone to the finished picture"></div>
+    <ol id="steps"></ol>
+  </div>
+</section>
+
+<section class="topics" id="graphics">
+  <article class="wide">
+    <img src="shots/ruts.webp" width="1920" height="1080" loading="lazy" alt="The car drives off through deep snow and leaves two clean tracks behind it">
+    <div class="cols">
+      <h2>Snow that gives way</h2>
+      <p>Wheels press ruts up to half a metre deep, with walls, heaps and the print of the tread. The bumper ploughs, and falling snow slowly fills it all again. The last 40,000 pieces of track are remembered, so yours are still there when you come back.</p>
+      <p>Light goes into snow, not only onto it. It comes out a little further along and a little bluer, which is why shadows on snow are blue and thin edges glow. Single grains flash when they happen to face the sun.</p>
+    </div>
+  </article>
+
+  <article class="wide">
+    <img src="shots/slide.webp" width="1920" height="1080" loading="lazy" alt="The car slides sideways through a bend and throws up a cloud of fine snow, mountains behind it">
+    <div class="cols">
+      <h2>Snow dust is moving air</h2>
+      <p>A block of up to a million cells of air travels with the car. Wheels, bumper and slipstream push that air around, and it carries the dust: it rolls up, drifts with the wind and sinks. Light gets lost on its way through, so a cloud has a sunny side and a shaded one.</p>
+      <p>Among it fly up to 36,000 wisps and crumbs that leave the tyres in strands. The car is solid to all of them. Snow, dust and exhaust go round it, over it or under it, never through.</p>
+    </div>
+  </article>
+
+  <article class="split">
+    <img src="shots/aurora.webp" width="1920" height="1080" loading="lazy" alt="Northern lights over a frozen lake, the car's headlights on the snow in front of it">
+    <div>
+      <h2>The sky is worked out, not photographed</h2>
+      <p>Sunlight is followed on its way through the air, scattered again and again and thinned by ozone. Out of that come blue noons, red sunsets and the blue hour, and the same sky then lights the snow, the paint and the inside of the car.</p>
+      <p>At night there are stars, a moon that throws real shadows, and northern lights as thin folded curtains between 96 and 300 km up. The ice on the lake is a true mirror: the land is drawn a second time from below it.</p>
+    </div>
+  </article>
+
+  <article class="split other">
+    <img src="shots/drift.webp" width="1920" height="1080" loading="lazy" alt="The car in the town at night, orange street light on its snowy back and the white of its headlights on the road ahead">
+    <div>
+      <h2>Every lamp is a real light</h2>
+      <p>Headlights and street lamps fall on snow, bark, paint and dashboard. They throw shadows, mirror in ice and light up the air they pass through. The picture adapts to the dark the way an eye does, within a second or two.</p>
+      <p>The snow that creeps over the road is a thin layer of air up to your ankles. You look through it, so it has depth: threads part, join, and close up into a veil far ahead.</p>
+    </div>
+  </article>
+
+  <article class="car">
+    <div class="cols">
+      <h2>A car that freezes, gets dirty and thaws</h2>
+      <p>Snow lies on it in a grid of 3 cm squares, each with its own thickness. Brakes, bends, wind and knocks pull at it until a plate breaks loose, slides off and bursts on the road. The warm motor melts the bonnet clear from below. Salt and grit build up while you drive, and the wipers leave clean arcs.</p>
+      <p>Under that are lacquer with washing scratches, stone chips on the nose, lamps with ribbed glass over a mirror and a bulb, and tyres with about three hundred real tread blocks each, with steel studs.</p>
+    </div>
+    <div class="pair">
+      <img src="shots/nose.webp" width="1280" height="800" loading="lazy" alt="The front of the car close up: lamps with ribbed glass, snow packed into the grille">
+      <img src="shots/dirty.webp" width="1280" height="800" loading="lazy" alt="The same car after a long drive, its sides brown with salt and grit">
+    </div>
+  </article>
+
+  <article class="wide">
+    <img src="shots/seat.webp" width="1920" height="1080" loading="lazy" alt="From the driver's seat at dusk: lit dials, a mirror that shows the road behind, frost on the glass and the town ahead">
+    <div class="cols">
+      <h2>The driver's seat</h2>
+      <p>Needles swing on springs. The mirrors show the road behind, live. The driver's hands follow the wheel, close round the gear lever and pull the handbrake, and the wipers sweep snow and water off the glass.</p>
+      <p>The cold start that gives the game its name is a crankshaft turned by a tired battery through thick oil. It slows at each compression, coughs, catches and runs away to a fast idle. Needles, lamps, exhaust and sound all follow from that.</p>
+    </div>
+  </article>
+</section>
+
+<section class="weather" id="weather">
+  <div class="text">
+    <h2>Eight numbers make the weather</h2>
+    <p>Hour, clouds, snowfall, wind, fog, northern lights, moon and street lamps. Set them, or let one weather turn into the next by itself. Light, haze, shadows, sound and the grip of the tyres all follow.</p>
+  </div>
+  <div class="row" id="weathers" tabindex="0" aria-label="Four weathers, scroll sideways"></div>
+</section>
+
+<section class="topics" id="driving">
+  <article class="split">
+    <img src="shots/crash.webp" width="1920" height="1080" loading="lazy" alt="The front of the car after a crash: the bonnet folded up, the bumper bent in, two lamps gone dark">
+    <div>
+      <h2>Weight, grip and sheet metal</h2>
+      <p>The car is worked out 240 times a second: springs, weight that shifts, four driven wheels, a turbo that lags, and tyres that grip differently on packed snow, deep snow and ice.</p>
+      <p>What it hits leaves its shape in the metal. The panels around it fold, paint scrapes down to steel, lamps break, and bumpers hang, drag and fall off. Hit a snowbank fast and sideways, and it rolls over.</p>
+    </div>
+  </article>
+  <article class="split other">
+    <img src="shots/rally.webp" width="1920" height="1080" loading="lazy" alt="The car in the air over the crest of a rally stage, its shadow on the snowy road below">
+    <div>
+      <h2>Cold start, a game made with it</h2>
+      <p>The game shows what the engine can carry: 15 km of ploughed roads, a town of 400 houses, a frozen lake, a mountain pass, and six rally maps, three of them on real roads.</p>
+      <p>It is released on its own and is not part of the engine. <a href="https://claude.ai/artifact/7YH3mwgfRq2HXYXNSaQD4Z">Play it in the browser</a>.</p>
+    </div>
+  </article>
+</section>
+
+<section class="devices" id="devices">
+  <div class="text">
+    <h2>The same picture on a phone and on a big screen</h2>
+    <p>The engine times the device, picks a level, and then trades sharpness for a steady frame rate. Phones start lower but may choose any level. Where there is no WebGPU, the page shows still pictures instead of breaking.</p>
+  </div>
+  <div class="both">
+    <img class="phone" src="shots/phone.webp" width="822" height="1810" loading="lazy" alt="Cold start on a phone: the car on a snowy road at night, with a steering wheel, pedals and dials on the screen">
+    <div class="table">
+      <table>
+        <caption>What each level draws in Cold start</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Low</th><th scope="col">Medium</th><th scope="col">High</th><th scope="col">Ultra</th></tr></thead>
+        <tbody id="levels"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="use" id="use">
+  <div class="text">
+    <h2>Use it in your own page</h2>
+    <p>Vitrine is written from scratch in TypeScript and WGSL and needs no other library. The engine behind these pictures is in <a href="https://github.com/BerdalYe/vitrine">the repository</a>, free to use under the MIT licence. Describe a room, its materials and its light, and the engine works out where the light goes. Give things a weight, and it works out how they fall.</p>
+  </div>
+  <div class="code">
+    <div>
+      <h3>A first scene</h3>
+      <button type="button" data-copy="first">Copy</button>
+      <pre id="first"><code>import { createGPU, Engine, Scene, roundedBox, sphere } from 'vitrine';
+
+const scene = new Scene();
+const floor = scene.material({ baseColor: [0.4, 0.4, 0.38], roughness: 0.6 });
+const gold = scene.material({ baseColor: [1, 0.71, 0.29], metallic: 1, roughness: 0.2 });
+scene.add({ geometry: roundedBox([8, 0.2, 8], 0.01), material: floor, position: [0, -0.1, 0] });
+scene.add({ geometry: sphere(0.4, 96), material: gold, position: [0, 0.4, 0] });
+scene.sun = { direction: [0.4, 1, 0.3], irradiance: [26, 22, 17], angularRadius: 0.5 };
+
+const engine = await Engine.create(await createGPU(canvas), scene, 'medium');
+engine.render(dt);   // once for every frame</code></pre>
+    </div>
+    <div>
+      <h3>Outdoors, with weather</h3>
+      <button type="button" data-copy="outdoors">Copy</button>
+      <pre id="outdoors"><code>import { Land, landscape, Outdoor } from 'vitrine/outdoor';
+
+// examples/winter shows where the pictures come from.
+const assets = landscape({ land: new Land(plan), ...pictures });
+const engine = await Outdoor.create(gpu, assets, weather, 'high');
+
+// Turns into a snowstorm over the next seconds.
+engine.setWeather({ snow: 0.8, clouds: 1, wind: 12 });
+
+// A day that passes in eight minutes.
+engine.pace = 0.05;</code></pre>
+      <h3>Shapes from three.js</h3>
+      <button type="button" data-copy="three">Copy</button>
+      <pre id="three"><code>import { addThree } from 'vitrine/three';
+
+const link = await addThree(engine, model);
+link.update();       // every frame: it follows what three.js moves</code></pre>
+    </div>
+  </div>
+  <figure class="watch">
+    <img src="shots/watch.webp" width="1280" height="800" loading="lazy" alt="A mechanical watch with a blue dial and a small window that shows its balance wheel">
+    <figcaption>
+      <h3>It does small things, too</h3>
+      <p>The same engine has a second renderer for one carefully lit object. This watch shows your time. Drag to turn it, scroll to take it apart.</p>
+      <p><a href="watch/index.html">Open the watch</a></p>
+    </figcaption>
+  </figure>
+</section>
+</main>
+
+<footer>
+  <p class="go"><a class="key" href="https://github.com/BerdalYe/vitrine">Get the engine</a> <a href="https://github.com/BerdalYe/vitrine/blob/main/docs/reference.md">Read the reference</a></p>
+  <p>The outdoor pictures are frames from the game at its High setting, not touched up. The car is based on <a href="https://sketchfab.com/3d-models/free-lancia-delta-hf-integrale-evo-2-85614131e0dc4613a948472aaa935fc7">"FREE Lancia Delta HF Integrale evo 2"</a> by TARANTULA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplified, repainted and given a new cabin. Real roads: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Snow, bark and trees: ambientCG and Poly Haven (CC0).</p>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>

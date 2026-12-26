@@ -215,17 +215,20 @@ fn point(s: f32, d: f32, grid: f32, close: bool) -> Point {
   // Towards the outer edge every other point slides onto its neighbour, to meet the coarser square outside.
   let edge = sat((max(abs(g.x), abs(g.y)) - 24.0) / 7.0);
   g -= fract(g * 0.5) * 2.0 * edge;
+  // Out there its heights are taken as coarsely as the square outside takes them. Otherwise the two would not meet, and where a
+  // deep track crosses from one to the other a dark splinter would show.
+  let gap = params.spacing * (1.0 + edge);
   let xz = clamp(params.origin + g * params.spacing, vec2f(1.0 - LAND * 0.5), vec2f(LAND * 0.5 - STEP - 1.0));
   let info = textureSampleLevel(landTex, sClamp, landUv(xz), 0.0);
   let lake = sat((info.w - 1.0) * 1.4);
   var y = heightAt(xz) + mix(DEEP_SNOW, 0.05, lake);
-  let soft = textureSampleLevel(snowTex, sWrap, xz.yx / 13.0, SNOW_SOFT, log2(params.spacing * 1024.0 / 13.0)).z;
+  let soft = textureSampleLevel(snowTex, sWrap, xz.yx / 13.0, SNOW_SOFT, log2(gap * 1024.0 / 13.0)).z;
   y += (soft - 0.5) * 0.24 * (1.0 - lake);
   var sunk = 0.0;
-  if (params.spacing < 0.9) { sunk = pressedMesh(xz, params.spacing); }
+  if (params.spacing < 0.9) { sunk = pressedMesh(xz, gap) * select(1.0 - edge, 1.0, params.spacing < 0.45); }
   y -= sunk;
   // Sinks away below the road strip, which lies on top.
-  y -= smoothstep(12.0 + params.spacing * 0.8, 10.5, info.z) * (0.9 + params.spacing * 0.2);
+  y -= smoothstep(12.0 + gap * 0.8, 10.5, info.z) * (0.9 + gap * 0.2);
   let w = vec3f(xz.x, y, xz.y);
   var o: Out;
   o.pos = frame.viewProj * vec4f(w, 1.0);
