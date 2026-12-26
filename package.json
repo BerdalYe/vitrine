@@ -1,0 +1,57 @@
+{
+  "name": "vitrine",
+  "version": "0.1.0",
+  "description": "A WebGPU engine for realistic web experiences",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BerdalYe/vitrine.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "dist/vitrine.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/vitrine.js"
+    },
+    "./outdoor": {
+      "types": "./dist/outdoor/index.d.ts",
+      "import": "./dist/outdoor.js"
+    },
+    "./three": {
+      "types": "./dist/three/index.d.ts",
+      "import": "./dist/three.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --mode lib && tsc -p tsconfig.build.json",
+    "build:watch": "vite build --mode watch",
+    "build:winter": "vite build --mode winter",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:gpu": "node tools/gpu-test.mjs",
+    "shot": "node tools/shot.mjs"
+  },
+  "peerDependencies": {
+    "three": ">=0.160"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "@webgpu/types": "^0.1.74",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

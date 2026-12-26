@@ -1,0 +1,95 @@
+@font-face {
+  font-family: 'Archivo';
+  src: url('./fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root {
+  --leather: #2a1a13;
+  --shade: 22 13 9;
+  --steel: #e8eaed;
+  --dial: #12306f;
+  --dial-pale: #b9c9ec;
+  --brass: #e2b368;
+  --gutter: clamp(20px, 5vw, 88px);
+  color-scheme: dark;
+  background: var(--leather);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; color: var(--steel); font: 400 1.0625rem/1.5 'Archivo', 'Helvetica Neue', Arial, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+/* Wide letters, like the engraving round a case back. */
+h1, h2 { font-weight: 560; font-stretch: 122%; letter-spacing: -0.03em; line-height: 1.02; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.7vw, 5.5rem); }
+h2 { font-size: clamp(2rem, 3.9vw, 3.75rem); }
+h3 { font-size: 1.3125rem; font-weight: 600; font-stretch: 112%; letter-spacing: -0.01em; line-height: 1.25; }
+p { text-wrap: pretty; }
+
+/* Large viewport units: the picture must not resize when a phone hides its address bar. */
+#view, #shade { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; }
+#view { opacity: 0; transition: opacity .9s ease; }
+.live #view { opacity: 1; }
+.live #view.changing { opacity: 0; transition-duration: .25s; }
+/* Keeps words readable over bright metal without a box around them. */
+#shade { pointer-events: none; background: radial-gradient(82% 105% at 0% 100%, rgb(var(--shade) / .86), rgb(var(--shade) / .5) 48%, transparent 78%); }
+.tall #shade { background: linear-gradient(to bottom, rgb(var(--shade) / .88), rgb(var(--shade) / .62) 26%, transparent 48%); }
+.stills #shade { display: none; }
+
+#story { position: relative; touch-action: pan-y; }
+.live #story { cursor: grab; }
+.holding, .holding #story { cursor: grabbing; }
+.beat { position: relative; height: 230vh; user-select: none; -webkit-user-select: none; }
+.words { width: min(37rem, 43vw); user-select: text; -webkit-user-select: text; }
+.words p { margin-top: 1.15em; max-width: 29rem; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.45; }
+.loading .words, .live .words { position: fixed; left: max(var(--gutter), env(safe-area-inset-left)); bottom: max(11vh, 84px); cursor: auto; }
+.live .words { opacity: 0; }
+.live.tall .words, .loading.tall .words { width: calc(100vw - 2 * var(--gutter)); bottom: auto; top: max(8vh, env(safe-area-inset-top) + 24px); }
+.live.tall .words p { margin-top: .85em; }
+.loading .beat:not(#whole) .words { opacity: 0; }
+.live .still { display: none; }
+#time { white-space: nowrap; font-weight: 600; }
+
+/* The first picture is there before the engine is. */
+.loading #whole .still { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; height: 100lvh; object-fit: cover; object-position: 72% 50%; }
+.loading .beat:not(#whole) .still { display: none; }
+
+#made { position: relative; background: var(--dial); color: #fff; }
+.page { max-width: 76rem; margin: 0 auto; padding: clamp(72px, 12vh, 150px) var(--gutter) calc(110px + env(safe-area-inset-bottom)); }
+.lead { margin-top: 1.1em; max-width: 40rem; font-size: clamp(1.1875rem, 1.7vw, 1.4375rem); line-height: 1.42; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: clamp(36px, 5vw, 64px) clamp(32px, 7vw, 112px); margin-top: clamp(56px, 9vh, 104px); }
+.columns p { margin-top: .5em; max-width: 34rem; color: var(--dial-pale); }
+.here { margin-top: clamp(64px, 11vh, 120px); }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 28px 40px; margin-top: 22px; }
+dt { color: var(--dial-pale); }
+dd { margin-top: 2px; font-size: 1.4375rem; font-weight: 560; font-stretch: 112%; letter-spacing: -0.015em; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.colophon { margin-top: clamp(56px, 9vh, 96px); color: var(--dial-pale); max-width: 36rem; }
+
+.controls { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); display: none; gap: 6px; align-items: center; color: #fff; font-size: .9375rem; }
+.live .controls { display: flex; transition: opacity .2s, visibility .2s; }
+.reading .controls { opacity: 0; visibility: hidden; }
+.controls button, .controls label { min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: rgb(var(--shade) / .72); color: inherit; font: inherit; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.controls button:hover, .controls label:hover { background: rgb(var(--shade) / .94); }
+.controls select { font: inherit; font-size: 1rem; color: inherit; background: transparent; border: 0; min-height: 44px; cursor: pointer; }
+.controls option { color: #17120f; background: #fff; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.controls label:focus-within { outline: 3px solid var(--brass); outline-offset: 2px; }
+.controls select:focus-visible { outline: none; }
+
+/* A phone on its side. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  h1 { font-size: 2.375rem; }
+  h2 { font-size: 1.875rem; }
+  .loading .words, .live .words { bottom: 72px; }
+  .words p { margin-top: .7em; font-size: 1rem; }
+  .controls { right: auto; left: max(var(--gutter), env(safe-area-inset-left)); bottom: max(8px, env(safe-area-inset-bottom)); font-size: .875rem; }
+}
+
+/* Without WebGPU each part of the story is one finished picture with its words beneath. */
+.stills #view, .stills .live-only { display: none; }
+.stills .beat { height: auto; user-select: auto; }
+.stills .still { width: 100%; height: auto; max-height: 86vh; object-fit: cover; }
+.stills .words { width: auto; max-width: 48rem; padding: clamp(32px, 6vh, 64px) var(--gutter) clamp(56px, 10vh, 112px); }
+
+.bare .words, .bare .controls, .bare #shade { display: none !important; }
+@media (prefers-reduced-motion: reduce) { #view { transition-duration: .01s; } }

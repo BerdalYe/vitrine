@@ -1,0 +1,11 @@
+html, body { margin: 0; height: 100%; background: #26313d; color: #f4f1ea; font: 15px/1.4 system-ui, sans-serif; overflow: hidden; }
+canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; cursor: grab; outline-offset: -4px; }
+canvas:active { cursor: grabbing; }
+#weather { position: fixed; left: 20px; bottom: 20px; width: min(300px, calc(100vw - 72px)); padding: 14px 16px; background: rgb(16 22 30 / .72); border-radius: 6px; display: grid; gap: 7px; }
+#weather[hidden] { display: none; }
+#weather label { display: grid; grid-template-columns: 6.6em 1fr 3.2em; align-items: center; gap: 10px; }
+#weather output { text-align: right; font-variant-numeric: tabular-nums; }
+#weather input { width: 100%; margin: 0; accent-color: #ffcf87; }
+#note { position: fixed; left: 50%; top: 50%; translate: -50% -50%; margin: 0; padding: 10px 16px; background: rgb(16 22 30 / .72); border-radius: 6px; }
+#note:empty { display: none; }
+@media (max-height: 520px) { #weather { grid-template-columns: 1fr 1fr; width: min(560px, calc(100vw - 72px)); } }

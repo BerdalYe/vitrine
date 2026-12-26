@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="loading">
+<head>
+<meta charset="utf-8">
+<title>This watch is running</title>
+<meta name="claude:search" content="A mechanical watch drawn live in the browser with WebGPU. It shows the visitor's own time, turns when dragged and opens layer by layer while scrolling, down to the gear train and the balance wheel. Shows what the Vitrine engine can do with metal, glass and light.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1a13">
+<link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<main>
+  <div id="story">
+    <section class="beat" id="whole">
+      <img class="still" src="./stills/whole.jpg" alt="A steel wristwatch with a deep blue dial and a brown leather strap. A round opening in the dial shows a small wheel moving behind it." width="1280" height="800">
+      <div class="words">
+        <h1>This watch is running</h1>
+        <p>It shows your time, <time id="time">now</time>. <span class="live-only">Drag to turn it. Scroll to take it apart.</span></p>
+      </div>
+    </section>
+    <section class="beat" id="open">
+      <img class="still" src="./stills/open.jpg" alt="The watch has come apart in layers that hang in a row: glass, bezel, hands, dial, plate, wheels, bridges, case and back." width="1280" height="800" loading="lazy">
+      <div class="words">
+        <h2>Everything inside is there</h2>
+        <p>Glass, hands, dial, plate, wheels, bridges, winding weight, case. <span id="pieces">98</span> pieces, each a solid shape that fits against the next.</p>
+      </div>
+    </section>
+    <section class="beat" id="train">
+      <img class="still" src="./stills/train.jpg" alt="Close view of gilt wheels and steel pinions meshing above a plate polished in overlapping circles." width="1280" height="800" loading="lazy">
+      <div class="words">
+        <h2>Each wheel turns the next one faster</h2>
+        <p>The centre wheel goes round once an hour. Its 80 teeth drive a pinion of 10, the next wheel’s 75 drive another 10, and that one goes round once a minute.</p>
+      </div>
+    </section>
+    <section class="beat" id="balance">
+      <img class="still" src="./stills/balance.jpg" alt="The balance wheel with its blue spiral spring, held by a ruby bearing in a gold ring." width="1280" height="800" loading="lazy">
+      <div class="words">
+        <h2>Six ticks a second</h2>
+        <p>The balance swings on its blued spring. Every swing lets the wheels move on by one small step, so the seconds hand sweeps in six tiny jumps.</p>
+      </div>
+    </section>
+    <section class="beat" id="closed">
+      <img class="still" src="./stills/closed.jpg" alt="The watch is whole again, seen from a low angle with light running along its steel edge." width="1280" height="800" loading="lazy">
+      <div class="words">
+        <h2>Closed, and still on time</h2>
+        <p>The wheels you just saw are behind this dial, and they never stopped.</p>
+      </div>
+    </section>
+  </div>
+  <section id="made">
+    <div class="page">
+      <h2>How it was drawn</h2>
+      <p class="lead">There is no video here, no photograph and no model to download. Every part is described in code, and the graphics chip in front of you works out how light falls on it.</p>
+      <div class="columns">
+        <div>
+          <h3>Metal</h3>
+          <p>Steel has no colour of its own. What you see in it is the lamps, the room and the parts beside it. On the dial each brushed groove leans its own way, which is why it flashes in rays as it turns.</p>
+        </div>
+        <div>
+          <h3>Light</h3>
+          <p>One softbox above, a tall strip to the side and a warm lamp behind, the way a photographer would light it. Turn the watch and the lamps stay where they are.</p>
+        </div>
+        <div>
+          <h3>Movement</h3>
+          <p>The tooth counts are those of a watch that beats 21,600 times an hour. Every tooth meets a gap, from the mainspring’s drum to the escape wheel.</p>
+        </div>
+        <div>
+          <h3>Any device</h3>
+          <p>The page times your graphics chip when it opens and keeps watching while it runs. A slower one draws fewer pixels. The watch stays the same.</p>
+        </div>
+      </div>
+      <h3 class="here">On this device</h3>
+      <dl>
+        <div><dt>Picture drawn at</dt><dd id="pixels">Not running</dd></div>
+        <div><dt>Quality</dt><dd id="level">Still pictures</dd></div>
+        <div><dt>Time per frame</dt><dd id="speed">Not running</dd></div>
+      </dl>
+      <p class="colophon">Made with Vitrine, a WebGPU engine written from scratch for pages like this one. Set in Archivo.</p>
+    </div>
+  </section>
+</main>
+<div class="controls">
+  <button type="button" id="motion">Pause motion</button>
+  <label for="quality">Quality
+    <select id="quality">
+      <option value="auto">Automatic</option>
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+      <option value="ultra">Ultra</option>
+    </select>
+  </label>
+</div>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
