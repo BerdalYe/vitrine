@@ -26,7 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build:watch
-      - run: mkdir site && cp -r docs/index.html docs/style.css docs/page.js docs/icon.svg docs/fonts docs/shots site/ && cp -r dist-watch site/watch
+      - run: mkdir site && cp -r docs/index.html docs/style.css docs/page.js docs/icon.svg docs/fonts docs/shots docs/film site/ && cp -r dist-watch site/watch
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -5,7 +5,7 @@ A WebGPU engine for web pages that look real. Written from scratch in TypeScript
 ![A rally car covered in snow in a small town street at dusk, lit windows and a garland of lights behind it](docs/shots/day-1645.webp)
 
 The pictures here are frames from **Cold start**, a winter driving game made with Vitrine. The game is released on its own and is
-not part of this repository: **[play it in the browser](https://claude.ai/artifact/7YH3mwgfRq2HXYXNSaQD4Z)** (needs WebGPU).
+not part of this repository: **[play it in the browser](https://coldstart.berdal.dev/)** (needs WebGPU).
 
 ## What it draws
 

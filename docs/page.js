@@ -103,6 +103,16 @@
   ];
   $('weathers').innerHTML = WEATHERS.map(([file, name, numbers, alt]) => `<figure><img src="shots/${file}.webp" width="1280" height="800" loading="lazy" alt="${alt}"><figcaption><h3>${name}</h3><p>${Object.entries(numbers).map(([k, v]) => `${k} ${v}`).join(', ')}</p></figcaption></figure>`).join('');
 
+  /** The game's film runs while it is in sight, unless someone stopped it or wants no movement. */
+  const film = $('film');
+  const roll = $('roll');
+  let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false;
+  const run = () => { if (wanted && seen) film.play().catch(() => {}); else film.pause(); };
+  for (const [event, says] of [['play', 'Stop the film'], ['pause', 'Play the film']]) film.addEventListener(event, () => (roll.textContent = says));
+  roll.addEventListener('click', () => { wanted = film.paused; seen = true; run(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: 0.25 }).observe(film);
+
   const LEVELS = [
     ['Pixels, at most', '1.1 M', '2.4 M', '4.2 M', '8.4 M'],
     ['Trees reach', '190 m', '240 m', '320 m', '400 m'],
