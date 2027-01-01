@@ -124,6 +124,20 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .row figcaption { padding: 14px 18px 4px; }
 .row figcaption p { font-size: 1rem; line-height: 1.5; }
 
+/* The game: its film runs from edge to edge */
+.game { padding: 0 0 clamp(20px, 3vw, 40px); }
+.film { position: relative; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 536; object-fit: cover; }
+.film button { position: absolute; right: var(--gutter); bottom: 16px; padding: 10px 16px; background: #1b141dcc; color: #fbeee9; font-weight: 400; }
+.film button:hover { background: #1b141d; }
+.game .go { margin-top: 22px; }
+/* Wider than it was filmed it would blur, so there the words move beside it */
+@media (min-width: 1500px) {
+  .game { display: grid; grid-template-columns: minmax(0, 1280px) minmax(560px, 1fr); align-items: center; }
+  .game .cols { grid-template-columns: minmax(0, 1fr); padding-top: 0; padding-left: 4vw; }
+  .film button { right: 16px; }
+}
+
 /* Devices */
 .both { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 7vw; justify-content: start; align-items: center; padding: 0 var(--gutter); margin-top: clamp(24px, 3.4vw, 48px); }
 .phone { width: 100%; max-width: 300px; border-radius: 30px; box-shadow: 0 0 0 9px #101014, 0 0 0 10px #55555c; }
@@ -161,6 +175,8 @@ footer p { max-width: 86ch; }
   .stack { aspect-ratio: 4 / 3; }
   #steps button { padding: 10px var(--gutter); }
   .both { gap: 34px; }
+  .film video { aspect-ratio: 4 / 3; }
+  .film button { bottom: 12px; }
   .watch { gap: 20px; }
 }
 @media (max-width: 560px) {

@@ -22,6 +22,7 @@
     <a href="#picture">One picture</a>
     <a href="#graphics">Graphics</a>
     <a href="#driving">Driving</a>
+    <a href="#cold-start">Cold start</a>
     <a href="#devices">Phones and PCs</a>
     <a href="#use">Use it</a>
   </nav>
@@ -31,7 +32,7 @@
   <div class="words">
     <h1>A WebGPU engine for web pages that look real</h1>
     <p>Vitrine draws snow, light, weather and metal live on your graphics chip, inside an ordinary browser tab. The outdoor pictures on this page come straight out of Cold start, a winter driving game made with it.</p>
-    <p class="go"><a class="key" href="https://github.com/BerdalYe/vitrine">Get the engine</a> <a href="https://claude.ai/artifact/7YH3mwgfRq2HXYXNSaQD4Z">Play Cold start</a></p>
+    <p class="go"><a class="key" href="https://github.com/BerdalYe/vitrine">Get the engine</a> <a href="https://coldstart.berdal.dev/play/">Play Cold start, free</a></p>
   </div>
   <form class="hour" id="hour">
     <output id="clock" for="time">16:45</output>
@@ -136,14 +137,21 @@
       <p>What it hits leaves its shape in the metal. The panels around it fold, paint scrapes down to steel, lamps break, and bumpers hang, drag and fall off. Hit a snowbank fast and sideways, and it rolls over.</p>
     </div>
   </article>
-  <article class="split other">
-    <img src="shots/rally.webp" width="1920" height="1080" loading="lazy" alt="The car in the air over the crest of a rally stage, its shadow on the snowy road below">
+</section>
+
+<section class="game" id="cold-start">
+  <div class="film">
+    <video id="film" src="film/cold-start.mp4" poster="shots/cold-start.webp" width="1280" height="536" muted loop playsinline preload="none" aria-label="Scenes from the game: the lamps come on, the car slides through deep snow, drives through a town at night and a snowstorm, jumps over a crest and crosses a lake under northern lights"></video>
+    <button type="button" id="roll">Play the film</button>
+  </div>
+  <div class="cols">
     <div>
-      <h2>Cold start, a game made with it</h2>
-      <p>The game shows what the engine can carry: 15 km of ploughed roads, a town of 400 houses, a frozen lake, a mountain pass, and six rally maps, three of them on real roads.</p>
-      <p>It is released on its own and is not part of the engine. <a href="https://claude.ai/artifact/7YH3mwgfRq2HXYXNSaQD4Z">Play it in the browser</a>.</p>
+      <h2>Cold start, the game made with it</h2>
+      <p class="go"><a class="key" href="https://coldstart.berdal.dev/play/">Play free</a> <a href="https://coldstart.berdal.dev/">Visit the game’s website</a></p>
     </div>
-  </article>
+    <p>A rally car has stood outside all night. Wake it up and drive: 15 km of ploughed roads, a town of 400 houses, a frozen lake and a mountain pass. Or race 18 rally stages, some of them on real roads, with a co-driver who reads you the bends.</p>
+    <p>It runs in the browser with nothing to install. Play it with a keyboard, a phone, a gamepad or a racing wheel. The game is released on its own and is not part of the engine.</p>
+  </div>
 </section>
 
 <section class="devices" id="devices">

@@ -28,6 +28,11 @@ describe('the web page in docs', () => {
     }
   });
 
+  it('has the film of the game, light enough to run by itself', () => {
+    const [, film] = html.match(/<video[^>]* src="([^"]+)"/)!;
+    expect(statSync(resolve(ROOT, 'docs', film!)).size).toBeLessThan(4_000_000);
+  });
+
   it('says of each quality level what the engine really does', () => {
     const row = (name: string) => js.match(new RegExp(`\\['${name}', (.*)\\]`))![1]!.split(/, (?=')/).map((s) => s.replaceAll("'", ''));
     const of = <T>(f: (q: (typeof OUTDOOR)['low']) => T) => LEVELS.map((l) => f(OUTDOOR[l]));
